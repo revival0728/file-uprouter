@@ -2,8 +2,18 @@
 
 ## How to use
 
-1. fill in `port`, `dns`,  and `keySeed` in `config.js`
+1. config `.env`
 2. run `npm start`
+
+### About `.env`
+| config | descriptions |
+| ------ | ------------ |
+| PORT | server port |
+| KEY_SEED | The seed uses to generate authentication key |
+| DNS | server DNS |
+| RATE_LIMIT | upload rate limit per minute |
+| FILE_LIMIT | upload file size limit, config as string. e.g. `100mb` |
+
 
 ### How to upload
 Request Data
