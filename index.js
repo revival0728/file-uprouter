@@ -10,12 +10,12 @@ const logger = require("./log");
 const authKey = sha256().update(config.keySeed).digest("hex");
 
 if (config.dns.length === 0) {
-  console.log("dns is empty");
+  logger("dns is empty");
   process.exit(1);
 }
 
 if (config.keySeed.length === 0) {
-  console.log("keySeed is empty");
+  logger("keySeed is empty");
   process.exit(1);
 }
 
@@ -73,6 +73,6 @@ app.post(
 
 app.listen(config.port, () => {
   file.init();
-  console.log(`file-uprouter listening on port ${config.port}`);
-  console.log(`The auth-key: ${authKey}`);
+  logger(`file-uprouter listening on port ${config.port}`);
+  logger(`The auth-key: ${authKey}`);
 });
