@@ -6,6 +6,7 @@ const sha256 = () => crypto.createHash("sha256");
 const app = express();
 const file = require("./file");
 const config = require("./config");
+const logger = require("./log");
 const authKey = sha256().update(config.keySeed).digest("hex");
 
 if (config.dns.length === 0) {
@@ -42,6 +43,7 @@ function authenticate(req, res, next) {
     next();
     return;
   } else {
+    logger("requested one failed authentication")
     res.status(403).json({ error: "forbidden" });
     return;
   }
@@ -54,6 +56,7 @@ function uploadHandler(req, res, next) {
   }
   const { data, extension } = req.body;
   const fileName = file.saveFile(data, extension);
+  logger("requested one sucessful authentication");
   res.status(200).json({
     status: "success",
     url: `${config.dns}:${config.port}/${fileName}`,
