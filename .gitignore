@@ -3,3 +3,4 @@ files
 test*
 .env*
 *.tar
+.DS_Store
