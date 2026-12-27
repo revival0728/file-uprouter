@@ -1,5 +1,7 @@
-.*
+.git*
 node_modules/
 files/
 README*
+.env
+file-uprouter*.tar
 
